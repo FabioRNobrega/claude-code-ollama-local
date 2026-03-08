@@ -1,0 +1,37 @@
+# --------------------------
+# .NET
+# --------------------------
+/api/bin/
+/api/obj/
+/api/*.user
+/api/*.suo
+/api/*.userosscache
+/api/*.sln.docstates
+/api/.vs/
+/api/*.sln
+
+# --------------------------
+# Docker
+# --------------------------
+.dockerignore
+
+# --------------------------
+# Node / Claude Code
+# --------------------------
+node_modules/
+npm-debug.log*
+
+# --------------------------
+# OS
+# --------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --------------------------
+# IDE
+# --------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
