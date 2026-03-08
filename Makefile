@@ -1,7 +1,7 @@
 SHELL := /bin/bash
-MODEL ?= qwen2.5-coder:3b
+MODEL ?= qwen2.5-coder:7b
 
-.PHONY: docker-up docker-down docker-build logs api-logs claude-run api-restart
+.PHONY: docker-up docker-down docker-build logs api-logs claude-run api-restart ollama-logs
 
 ## Start all services
 docker-run:
@@ -23,6 +23,14 @@ claude-run:
 ## Tail logs for all services
 logs:
 	docker compose logs -f
+
+## Tail logs for ollama 
+ollama-logs:
+	docker logs -f ollama-claude
+
+## Access ollama chat local
+ollama-chat: 
+	docker exec -it ollama-claude ollama run $(MODEL)
 
 ## Tail API logs only
 api-logs:
